@@ -247,10 +247,10 @@ describe('link preview metadata', () => {
 describe('search engine discovery', () => {
   const SITE = 'https://crypto.cloudils.com';
 
-  it('lists exactly the public pages in the sitemap, each with a lastmod', () => {
+  it('lists the dashboard in the sitemap, without the legal pages, with a lastmod', () => {
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
-    expect(locs).toEqual([`${SITE}/`, `${SITE}/terms`, `${SITE}/privacy`]);
+    expect(locs).toEqual([`${SITE}/`]);
     expect(
       sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g),
     ).toHaveLength(locs.length);
